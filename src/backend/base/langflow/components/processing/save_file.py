@@ -110,6 +110,8 @@ class SaveToFileComponent(Component):
             return "Message"
         if type(self.input) is Data:
             return "Data"
+        if isinstance(self.input, list):
+            return "Data"  # Treat list as Data type
         msg = f"Unsupported input type: {type(self.input)}"
         raise ValueError(msg)
 

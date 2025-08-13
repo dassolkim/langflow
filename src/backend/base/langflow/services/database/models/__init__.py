@@ -1,4 +1,8 @@
 from .api_key import ApiKey
+from .component_deployment.model import (
+    ComponentDeployment,
+    ComponentDeploymentHistory,
+)
 from .file import File
 from .flow import Flow
 from .folder import Folder
@@ -9,6 +13,8 @@ from .variable import Variable
 
 __all__ = [
     "ApiKey",
+    "ComponentDeployment",
+    "ComponentDeploymentHistory",
     "File",
     "Flow",
     "Folder",

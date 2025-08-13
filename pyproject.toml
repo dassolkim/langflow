@@ -43,6 +43,7 @@ dependencies = [
     "metal_sdk==2.5.1",
     "MarkupSafe==3.0.2",
     "boto3==1.34.162",
+    "minio==7.2.16",
     "numexpr==2.10.2",
     "qianfan==0.3.5",
     "pgvector==0.3.6",
@@ -124,6 +125,7 @@ dependencies = [
     'gassist>=0.0.1; sys_platform == "win32"',
     "twelvelabs>=0.4.7",
     "docling_core>=2.36.1",
+    "docling>=2.36.1",
     "filelock>=3.18.0",
     "jigsawstack==0.2.7",
 ]

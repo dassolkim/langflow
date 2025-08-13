@@ -13,7 +13,7 @@ GREEN=\033[0;32m
 
 log_level ?= debug
 host ?= 0.0.0.0
-port ?= 7860
+port ?= 8860
 env ?= .env
 open_browser ?= true
 path = src/backend/base/langflow/frontend
@@ -238,6 +238,8 @@ ifdef login
 		--host 0.0.0.0 \
 		--port $(port) \
 		$(if $(filter-out 1,$(workers)),, --reload) \
+		--reload-dir . \
+		--reload-exclude .venv \
 		--env-file $(env) \
 		--loop asyncio \
 		$(if $(workers),--workers $(workers),)
@@ -248,6 +250,8 @@ else
 		--host 0.0.0.0 \
 		--port $(port) \
 		$(if $(filter-out 1,$(workers)),, --reload) \
+		--reload-dir . \
+		--reload-exclude .venv \
 		--env-file $(env) \
 		--loop asyncio \
 		$(if $(workers),--workers $(workers),)

@@ -10,6 +10,7 @@ from langflow.schema.serialize import UUIDstr
 
 if TYPE_CHECKING:
     from langflow.services.database.models.api_key.model import ApiKey
+    from langflow.services.database.models.component_deployment.model import ComponentDeployment
     from langflow.services.database.models.flow.model import Flow
     from langflow.services.database.models.folder.model import Folder
     from langflow.services.database.models.variable.model import Variable
@@ -48,6 +49,10 @@ class User(SQLModel, table=True):  # type: ignore[call-arg]
     )
     optins: dict[str, Any] | None = Field(
         sa_column=Column(JSON, default=lambda: UserOptin().model_dump(), nullable=True)
+    )
+    component_deployments: list["ComponentDeployment"] = Relationship(
+        back_populates="user",
+        sa_relationship_kwargs={"cascade": "delete"},
     )
 
 
